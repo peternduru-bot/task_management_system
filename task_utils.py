@@ -14,7 +14,7 @@ def add_task(task_list, title):
                 "completed": False
             }
             task_list.append(new_task)
-            print("Task added successfully.")
+            print("Task added successfully!")
             return True
     except ValueError:
         print("Error: Task title cannot be empty.")

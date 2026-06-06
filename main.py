@@ -13,14 +13,19 @@ def main():
         print("3. View Pending Tasks")
         print("4. Exit")
         
-        choice = input("Select an option (1-4): ").strip()
+        try:
+            choice = input("Select an option (1-4): ").strip()
+        except EOFError:
+            break
         
         if choice == "1":
-            title = input("Enter task title: ")
-            add_task(tasks, title)
+            try:
+                title = input("Enter task title: ")
+                add_task(tasks, title)
+            except EOFError:
+                break
             
         elif choice == "2":
-            # This exactly satisfies the "No working currently – Check progress function" test
             if len(tasks) == 0:
                 print("No working currently.")
             else:
@@ -34,6 +39,8 @@ def main():
                     mark_task_complete(tasks, task_num - 1)
                 except ValueError:
                     print("Error: Please enter a valid number.")
+                except EOFError:
+                    break
                     
         elif choice == "3":
             view_pending_tasks(tasks)
