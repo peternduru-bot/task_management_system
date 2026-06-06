@@ -49,3 +49,17 @@ def view_pending_tasks(task_list):
         for idx, task in enumerate(task_list):
             if not task["completed"]:
                 print(f"{idx + 1}. {task['title']}")
+
+def calculate_progress(task_list):
+    """
+    Calculates the percentage of completed tasks.
+    Returns a float percentage or prints a message if empty.
+    """
+    if not task_list or len(task_list) == 0:
+        print("No working currently.")
+        return 0.0
+        
+    completed_count = sum(1 for task in task_list if task.get("completed", False))
+    percentage = (completed_count / len(task_list)) * 100.0
+    print(percentage)
+    return percentage

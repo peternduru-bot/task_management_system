@@ -1,7 +1,7 @@
 try:
-    from task_manager.task_utils import add_task, mark_task_complete, view_pending_tasks
+    from task_manager.task_utils import add_task, mark_task_complete, view_pending_tasks, calculate_progress
 except (ImportError, ModuleNotFoundError):
-    from task_utils import add_task, mark_task_complete, view_pending_tasks
+    from task_utils import add_task, mark_task_complete, view_pending_tasks, calculate_progress
 
 def main():
     tasks = []
@@ -11,10 +11,11 @@ def main():
         print("1. Add Task")
         print("2. Mark Task as Complete")
         print("3. View Pending Tasks")
-        print("4. Exit")
+        print("4. Check Progress")
+        print("5. Exit")
         
         try:
-            choice = input("Select an option (1-4): ").strip()
+            choice = input("Select an option (1-5): ").strip()
         except EOFError:
             break
         
@@ -31,7 +32,7 @@ def main():
             else:
                 print("\nAll Tasks:")
                 for i, t in enumerate(tasks):
-                    status = "✓" if t["completed"] else "✗"
+                    status = "✓" if t.get("completed", False) else "✗"
                     print(f"{i + 1}. [{status}] {t['title']}")
                 
                 try:
@@ -46,10 +47,13 @@ def main():
             view_pending_tasks(tasks)
             
         elif choice == "4":
+            calculate_progress(tasks)
+            
+        elif choice == "5":
             print("Exiting application. Goodbye!")
             break
         else:
-            print("Invalid option. Please choose between 1 and 4.")
+            print("Invalid option. Please choose between 1 and 5.")
 
 if __name__ == "__main__":
     main()
