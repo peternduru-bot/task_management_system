@@ -1,6 +1,6 @@
 try:
     from task_manager.validation import validate_task_title
-except ImportError:
+except (ImportError, ModuleNotFoundError):
     from validation import validate_task_title
 
 def add_task(task_list, title):
@@ -27,7 +27,7 @@ def mark_task_complete(task_list, index):
     try:
         if 0 <= index < len(task_list):
             task_list[index]["completed"] = True
-            print("Task marked as complete.")
+            print("Task marked as complete!")
             return True
         else:
             print("Error: Invalid task number.")
